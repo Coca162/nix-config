@@ -21,4 +21,9 @@
   boot.tmp.tmpfsSize = "75%";
 
   services.bootvine.enable = true;
+
+  hardware.opentabletdriver = {
+    enable = true;
+    daemon.enable = true;
+  };
 }
