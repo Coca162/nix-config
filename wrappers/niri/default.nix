@@ -8,13 +8,13 @@
       src = pkgs.fetchFromGitHub {
         owner = "niri-wm";
         repo = "niri";
-        rev = "eb072e029a5b497c264c8d11a327bb4bcad85c48";
-        hash = "sha256-z/jsUe7O6diShp7lVtxKZqc1XN8ARTEEqlmZy9Ry7Qs=";
+        rev = "af0f7f382300633a8fe672a8306c4c9215f3a5b0";
+        hash = "sha256-g85cCVVs4TkbcY3uLNzwuKwsmW1Nx4n7K0lw141kcPs=";
       };
 
       cargoDeps = pkgs.rustPlatform.fetchCargoVendor {
         inherit (finalAttrs) src patches;
-        hash = "sha256-J8U0ebNguESGVOZF5qIKG53+zmc65b7UP3djq/ZjL48=";
+        hash = "sha256-US27OLlBOyZcAK0SGH3VkFFp5BKjOui4RJHTrLBu9Us=";
       };
     }));
 }

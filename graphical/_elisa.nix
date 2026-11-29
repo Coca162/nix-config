@@ -3,7 +3,7 @@
   fetchFromGitLab,
   dragon-media-backend,
 }: let
-  version = "26.11.80";
+  version = "26.11.90";
 in
   mkKdeDerivation {
     pname = "elisa";
@@ -14,7 +14,7 @@ in
       owner = "multimedia";
       repo = "elisa";
       tag = "v${version}";
-      hash = "sha256-p1ka+y6Zb82uIqiEVc3CJLIER/YgjQhzwF8+NcE/urg=";
+      hash = "sha256-TjEpp+DT+6w8YoMC92fBngBNHGsfp34N3c5atHG/2I4=";
     };
 
     extraBuildInputs = [dragon-media-backend];

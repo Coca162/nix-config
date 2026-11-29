@@ -16,6 +16,6 @@
     }
   ];
 
-  tree = adios root {};
+  tree = adios.eval root;
 in
   builtins.mapAttrs (_: module: module {}) tree.modules

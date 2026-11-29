@@ -9,9 +9,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "ac5f1d5b692eaec55115088123d56b52ae57c440",
-      "url": "https://github.com/llakala/lladios/archive/ac5f1d5b692eaec55115088123d56b52ae57c440.tar.gz",
-      "hash": "sha256-EBQaCx1TjUGPke2UYWedGi33UM7+cTfhSRLtBwcD/XE="
+      "revision": "a0bf61f29eb72e2e2b2c32940d36999d5a21bfad",
+      "url": "https://github.com/llakala/lladios/archive/a0bf61f29eb72e2e2b2c32940d36999d5a21bfad.tar.gz",
+      "hash": "sha256-acHvTqsaDWksXGrgp3e2mPCf9CIoy/VfCJiY8ewiSAY="
     },
     "adios-wrappers": {
       "type": "Git",
@@ -22,9 +22,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "ba0c2f85184f9e8938a1aff58790576a40855729",
-      "url": "https://github.com/llakala/adios-wrappers/archive/ba0c2f85184f9e8938a1aff58790576a40855729.tar.gz",
-      "hash": "sha256-5gPIXkobZKB3x3bj5x73SWjMfi9HYQ/StD5c2Sr/f/4="
+      "revision": "718e5edbe70552d3137694a3ca922ebf770e8fed",
+      "url": "https://github.com/llakala/adios-wrappers/archive/718e5edbe70552d3137694a3ca922ebf770e8fed.tar.gz",
+      "hash": "sha256-VwfH23W+EjKhq/F6mVqTg5+SDeCVae7M7NmW0vR83hs="
     },
     "delta-persistent-pk-overriding.patch": {
       "type": "MutableUrl",
@@ -57,16 +57,16 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "d278639877ce34592eed0199c895617f454ba9c9",
-      "url": "https://git.lix.systems/lix-project/lix/archive/d278639877ce34592eed0199c895617f454ba9c9.tar.gz",
-      "hash": "sha256-2MDyQHQQrFeLfbDppmXu8cIFkHCcUAWTCF/PQtS6liE="
+      "revision": "576cb30dab8438f18a1f18727e9ab35d9b5b32cb",
+      "url": "https://git.lix.systems/lix-project/lix/archive/576cb30dab8438f18a1f18727e9ab35d9b5b32cb.tar.gz",
+      "hash": "sha256-1EECEg5D9bm6j9iSSqQPebTPWhxnmFnN0ZDhynVFPww="
     },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.zst",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.zst",
-      "hash": "sha256-pAEASBc6wof0S58XcSEdZoQ2iFQDkCnZwH+wFLrkd1Q="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1131287.78cc855faf43/nixexprs.tar.zst",
+      "hash": "sha256-ezVcMHqgm9JpcUJTp2LqhdBJ52vlvU2Xkl9SobPzJFk="
     },
     "rust-overlay": {
       "type": "Git",
@@ -77,9 +77,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "52db20539ec0ba063479d66092992d9efcf456ff",
-      "url": "https://github.com/oxalica/rust-overlay/archive/52db20539ec0ba063479d66092992d9efcf456ff.tar.gz",
-      "hash": "sha256-Vg6Sg8gJCDG9qpVEdOZX+72Z50MLwdnwtfZ8FNBwiYI="
+      "revision": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
+      "url": "https://github.com/oxalica/rust-overlay/archive/f88aa8dea8f4136a0897fd7baddb3a07481f29f6.tar.gz",
+      "hash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE="
     },
     "unpins": {
       "type": "Git",
