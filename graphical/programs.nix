@@ -65,7 +65,7 @@
     after = ["network-online.target"];
 
     serviceConfig = {
-      ExecStart = lib.getExe pkgs.rescrobbled;
+      ExecStart = lib.getExe wrappers.rescrobbled;
     };
   };
 }
