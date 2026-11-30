@@ -3,10 +3,6 @@
   pkgs,
   ...
 }: {
-  environment.systemPackages = [
-    pkgs.nvtopPackages.nvidia
-  ];
-
   services.xserver.videoDrivers = ["nvidia"];
 
   # For when the beta drivers are broken with the later kernel version

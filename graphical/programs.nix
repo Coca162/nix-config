@@ -48,6 +48,7 @@
       gamescope
       brightnessctl
       gram
+      nvtop
     ]
     ++ [
       wrappers.alacritty
