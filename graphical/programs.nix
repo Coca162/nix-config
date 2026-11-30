@@ -1,5 +1,6 @@
 {
   pkgs,
+  lib,
   wrappers,
   sources,
   ...
@@ -44,7 +45,6 @@
         ];
       })
       ss14-launcher
-      rescrobbled # TODO: wrap with config and https://github.com/InputUsername/rescrobbled/pull/223 when merge conflicts are fixed
       gamescope
       brightnessctl
       gram
@@ -57,4 +57,15 @@
 
   programs.steam.enable = true;
   programs.kdeconnect.enable = true;
+
+  # TODO: wrap with config and https://github.com/InputUsername/rescrobbled/pull/223 when merge conflicts are fixed
+  systemd.user.services.rescrobbled = {
+    wantedBy = ["graphical-session.target"];
+    wants = ["network-online.target"];
+    after = ["network-online.target"];
+
+    serviceConfig = {
+      ExecStart = lib.getExe pkgs.rescrobbled;
+    };
+  };
 }

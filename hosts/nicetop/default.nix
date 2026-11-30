@@ -26,4 +26,7 @@
     enable = true;
     daemon.enable = true;
   };
+
+  # Waits on online connection to finish booting, which I don't want
+  systemd.services.NetworkManager-wait-online.enable = true;
 }
