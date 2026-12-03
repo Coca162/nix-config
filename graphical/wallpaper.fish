@@ -7,5 +7,5 @@ if test $index -gt (count $images)
     set -g index 1
 end
 
-awww img images/$images[$index]
-echo $index > current.txt
+awww img images/$images[$index] 
+and echo $index > current.txt

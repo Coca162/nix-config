@@ -79,7 +79,8 @@
     requisite = ["graphical-session.target"];
     wants = ["update-wallpaper.timer" "update-wallpaper.service"];
 
-    serviceConfig.ExecStart = lib.getExe' pkgs.awww "awww-daemon";
+    # Failswhen exiting due to https://github.com/niri-wm/niri/issues/2435
+    serviceConfig.ExecStart = "-" + lib.getExe' pkgs.awww "awww-daemon";
   };
 
   systemd.user.timers."update-wallpaper" = {
@@ -104,6 +105,10 @@
           "${lib.makeBinPath [pkgs.awww]}"
         ];
       } (builtins.readFile ./wallpaper.fish);
+      # awww starts up slower when exiting from niri due to https://github.com/niri-wm/niri/issues/2435
+      # so this a hack to retry really quick since the socket should open up fast enough
+      Restart = "on-failure";
+      RestartSec = "1ms";
     };
   };
 
