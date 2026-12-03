@@ -18,4 +18,4 @@
 
   tree = adios.eval root;
 in
-  builtins.mapAttrs (_: module: module {}) tree.modules
+  builtins.mapAttrs (_: module: module.result) tree.modules
