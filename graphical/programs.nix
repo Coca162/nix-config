@@ -65,7 +65,11 @@
     after = ["network-online.target"];
 
     serviceConfig = {
-      ExecStart = lib.getExe wrappers.rescrobbled;
+      # Stupid delay so listenbrainz doesn't keep failing on startup
+      ExecStart = lib.getExe (pkgs.writers.writeBashBin "rescrobbled-wrapper" ''
+        ${lib.getExe' pkgs.coreutils "sleep"} 10s
+        ${lib.getExe wrappers.rescrobbled}
+      '');
     };
   };
 }
