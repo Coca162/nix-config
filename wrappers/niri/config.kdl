@@ -345,6 +345,12 @@ window-rule {
 }
 
 window-rule {
+    match app-id="tf_linux64"
+    grab-mouse-when-focused true
+    open-fullscreen true
+}
+
+window-rule {
     match app-id="Bitwarden"
     match app-id="deltachat"
     match title=r#"^Discord"#
