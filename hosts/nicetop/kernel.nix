@@ -29,4 +29,7 @@
   };
 in {
   boot.kernelPackages = lib.recurseIntoAttrs (pkgs.linuxKernel.packagesFor kernel);
+
+  # for custom kernel easiness
+  boot.initrd.includeDefaultModules = false;
 }
