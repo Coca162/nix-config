@@ -3,7 +3,7 @@
   lib,
   ...
 }: let
-  version = "7.3.6";
+  version = "7.3.8";
   suffix = "zen1";
   kernel = pkgs.linuxKernel.manualConfig {
     inherit version;
@@ -17,7 +17,7 @@
       owner = "zen-kernel";
       repo = "zen-kernel";
       rev = "v${version}-${suffix}";
-      hash = "sha256-8uIZtT049k9EwLJgaCrc1uPfnVb4x78GrNlWce1zn5s=";
+      hash = "sha256-H3sV9KzyCDxt1a0aJWtwuFPjkSwBuJ1ajqW2LzOxcaw=";
     };
 
     extraMakeFlags = [
