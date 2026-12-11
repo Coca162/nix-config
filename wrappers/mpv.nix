@@ -16,6 +16,8 @@
       screenshot-format = "png";
       volume = 40;
       volume-max = 150;
+      ytdl-raw-options = "cookies-from-browser=firefox";
+      ytdl-format = "bestvideo[height<=?1080]+bestaudio/best";
 
       gui = {
         profile-cond = ''p["player-operation-mode"]=="pseudo-gui"'';
