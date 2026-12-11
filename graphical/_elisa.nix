@@ -1,9 +1,8 @@
 {
   mkKdeDerivation,
   fetchFromGitLab,
-  dragon-media-backend,
 }: let
-  version = "26.11.90";
+  version = "698f6e";
 in
   mkKdeDerivation {
     pname = "elisa";
@@ -13,10 +12,9 @@ in
       domain = "invent.kde.org";
       owner = "multimedia";
       repo = "elisa";
-      tag = "v${version}";
-      hash = "sha256-TjEpp+DT+6w8YoMC92fBngBNHGsfp34N3c5atHG/2I4=";
+      rev = "698f6e4622b2fef291e765f7ff537b62c637ad25";
+      hash = "sha256-E6y8moYl+A8Lel8XFaA2Qp8MYltDYmGzcYIuQ0fQetk=";
     };
 
-    extraBuildInputs = [dragon-media-backend];
     meta.mainProgram = "elisa";
   }

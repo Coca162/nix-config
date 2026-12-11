@@ -39,9 +39,7 @@
       ocean-sound-theme
       plasma-integration
       kservice
-      (kdePackages.callPackage ./_elisa.nix {
-        dragon-media-backend = pkgs.callPackage ./_dragon-media-backend.nix {};
-      })
+      (kdePackages.callPackage ./_elisa.nix {})
     ]);
 
   hardware.i2c.enable = true;
