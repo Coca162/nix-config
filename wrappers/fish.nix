@@ -31,6 +31,20 @@ _: {
           end
         end
       '';
+      fontw = ''
+        function fontw
+          argparse v/variable -- $argv
+          set -l grouper (if set -q _flag_variable
+              echo sans-serif
+          else
+              echo monospace
+          end)
+          for char in $argv
+              set -l char_index (printf %x \'$char)
+              echo $char'  '(fc-match "$grouper:charset=$char_index" -f '%{family[0]}\n')
+          end
+        end
+      '';
     };
     abbreviations.mutators = ["/fish" "/eza" "/hyfetch" "/git"];
     interactiveShellInit.mutators = ["/fish" "/direnv" "/zoxide"];
@@ -51,7 +65,7 @@ _: {
       nano = "nano -c";
       grep = "rg";
       loc = "tokei";
-      qdl = ''        
+      qdl = ''              
         yt-dlp --cookies-from-browser firefox \
         -o "$XDG_RUNTIME_DIR/quick-yt-dlp/%(title)s.%(ext)s" \
         --exec "echo file://%(filepath)q | wl-copy -t text/uri-list" \
