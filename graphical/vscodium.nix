@@ -76,6 +76,7 @@
       haskell.haskell
       justusadam.language-haskell
       bmalehorn.vscode-fish
+      timonwong.shellcheck
     ]
     ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
       {
