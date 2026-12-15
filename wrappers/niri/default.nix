@@ -8,10 +8,10 @@
       src = pkgs.fetchFromGitHub {
         owner = "niri-wm";
         repo = "niri";
-        rev = "531038d81871ab68c5d279156333ff52bee4df4b";
-        hash = "sha256-aPNggYKRA8cPowey7YDvl7z32atfVi90YDJcBReNJQI=";
+        rev = "87b894424e1e190517690de099542679a0eddb97";
+        hash = "sha256-HBdZ+IRbdb74XDYTrJYAf0iVL8wj6y48eXt6D/otzes=";
       };
 
-      cargoHash = "sha256-tf7VucM7daPMynNs/mRcAAQr2Cx55NOkOUcvtLwmq1w=";
+      cargoHash = "sha256-al1roOd4uqpldF7vlPK9BO2KUZ7xvMpq1VMsr88cM0k=";
     });
 }

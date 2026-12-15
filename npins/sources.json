@@ -44,9 +44,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "c958d3cca954ceb58c9023ae4a0bda1a25548f71",
-      "url": "https://git.lix.systems/lix-project/lix/archive/c958d3cca954ceb58c9023ae4a0bda1a25548f71.tar.gz",
-      "hash": "sha256-9LNqiqrR/PP4wYLZi64i/1V8pg9MV8lT0Z2cpRBLgas="
+      "revision": "cf93e375c154b1a6d51954401d2a320a34cbabfd",
+      "url": "https://git.lix.systems/lix-project/lix/archive/cf93e375c154b1a6d51954401d2a320a34cbabfd.tar.gz",
+      "hash": "sha256-Zuq/BCMLrHsOMUYUYaP+qeOjtUCIkRmhp92qm49U8Ww="
     },
     "lladios": {
       "type": "Git",
@@ -62,17 +62,11 @@
       "hash": "sha256-7OPe3+oXqnTJYKpOA2GT+yf32PAMNo9zPL6ekGsliMI="
     },
     "nixpkgs": {
-      "type": "Git",
-      "repository": {
-        "type": "GitHub",
-        "owner": "NixOS",
-        "repo": "nixpkgs"
-      },
-      "branch": "nixos-unstable",
-      "submodules": false,
-      "revision": "b391c5036bdd235e0a39d4b025043d556607c4aa",
-      "url": "https://github.com/NixOS/nixpkgs/archive/b391c5036bdd235e0a39d4b025043d556607c4aa.tar.gz",
-      "hash": "sha256-i/czNpaKuQoyzuA8RSQ7fBCOZYNOAh6xyEE1xxX+AMY="
+      "type": "Channel",
+      "name": "nixos-unstable",
+      "artifact": "nixexprs.tar.zst",
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1142255.39b5f66b5e5b/nixexprs.tar.zst",
+      "hash": "sha256-zsKOzohNknKI3FfrbWAdSFvq2di/VyGUHtca4IMzQO8="
     },
     "rust-overlay": {
       "type": "Git",
@@ -83,9 +77,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "0e754f122e4ba67a11066ca5e6c469e421a083cc",
-      "url": "https://github.com/oxalica/rust-overlay/archive/0e754f122e4ba67a11066ca5e6c469e421a083cc.tar.gz",
-      "hash": "sha256-YDaJSc5ZB3oIet8ib5qS0VUgVzPXY9R96CQ+pA+VtP0="
+      "revision": "4740c1e9f7ac4f135d7944780e1e891f5605a9cd",
+      "url": "https://github.com/oxalica/rust-overlay/archive/4740c1e9f7ac4f135d7944780e1e891f5605a9cd.tar.gz",
+      "hash": "sha256-pE17kWMafXLEPPWqnKJI7JBbLxuxdnA8SSkUrhmpEcs="
     },
     "unpins": {
       "type": "Git",
