@@ -2,9 +2,9 @@
   options.configFiles.default = [(builtins.toString ./config.kdl)];
 
   options.package.default = promise ({inputs}: let
-    pkgs = inputs.nixpkgs.pkgs;
+    inherit (inputs.nixpkgs) pkgs;
   in
-    pkgs.niri.overrideAttrs (finalAttrs: _: {
+    pkgs.niri.overrideAttrs {
       src = pkgs.fetchFromGitHub {
         owner = "niri-wm";
         repo = "niri";
@@ -13,5 +13,5 @@
       };
 
       cargoHash = "sha256-tf7VucM7daPMynNs/mRcAAQr2Cx55NOkOUcvtLwmq1w=";
-    }));
+    });
 }

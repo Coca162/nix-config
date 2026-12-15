@@ -14,7 +14,7 @@
   };
 
   options.package.default = promise ({inputs}: let
-    pkgs = inputs.nixpkgs.pkgs;
+    inherit (inputs.nixpkgs) pkgs;
   in
     (pkgs.btop.override {
       cudaSupport = inputs.config.nvidia;

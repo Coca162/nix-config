@@ -11,9 +11,9 @@
   };
 
   options.package.default = promise ({inputs}: let
-    pkgs = inputs.nixpkgs.pkgs;
+    inherit (inputs.nixpkgs) pkgs;
   in
-    pkgs.rescrobbled.overrideAttrs (finalAttrs: _: {
+    pkgs.rescrobbled.overrideAttrs {
       src = pkgs.fetchFromGitHub {
         owner = "Coca162";
         repo = "rescrobbled";
@@ -22,5 +22,5 @@
       };
 
       cargoHash = "sha256-7esifoW6J3JF433DZeXB14l8kyKNRdMlcmPKBRYn3hA=";
-    }));
+    });
 }
