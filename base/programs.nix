@@ -79,8 +79,6 @@
     useBabelfish = true;
     package = wrappers.fish;
   };
-  programs.nix-index.enable = true;
-  programs.command-not-found.enable = false;
 
   environment.sessionVariables = {
     MANPAGER = "${lib.getExe pkgs.bat} --wrap=auto --language=man --plain --strip-ansi=auto";
