@@ -1,9 +1,12 @@
 {
   baseVars,
   pkgs,
+  sources,
   lib,
   ...
 }: let
+  nib = pkgs.callPackage "${sources.nib}/nix/package.nix" {};
+
   settings = {
     "diffEditor.ignoreTrimWhitespace" = false;
     "editor.fontFamily" = "Cascadia Code";
@@ -12,12 +15,8 @@
     "editor.inlayHints.enabled" = "onUnlessPressed";
     "git.autofetch" = false;
     "nix.enableLanguageServer" = true;
-    # TODO: Don't reference these directly?
-    "nix.serverPath" = "${lib.getExe pkgs.nil}";
-    "nix.serverSettings".nil.formatting.command = [
-      "${lib.getExe pkgs.alejandra}"
-      "--"
-    ];
+    # does not yet support semantic tokens, may switch back until it does.
+    "nix.serverPath" = ["${lib.getExe nib}" "lsp"];
     "rust-analyzer.check.command" = "clippy";
     "rust-analyzer.diagnostics.enable" = false;
     "terminal.integrated.fontFamily" = "Monocraft";

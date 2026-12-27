@@ -61,6 +61,19 @@
       "url": "https://github.com/llakala/lladios/archive/57b787b56cd262eb7cc39d3ff7732c0384c4181d.tar.gz",
       "hash": "sha256-7OPe3+oXqnTJYKpOA2GT+yf32PAMNo9zPL6ekGsliMI="
     },
+    "nib": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "manic-systems",
+        "repo": "nib"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "9d0c986f5d7d4f8943df9d307fe709453611759d",
+      "url": "https://github.com/manic-systems/nib/archive/9d0c986f5d7d4f8943df9d307fe709453611759d.tar.gz",
+      "hash": "sha256-eyqIrHWf6j3uacTvG+H4qMEK+w+AE1imJaZffVfuagw="
+    },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixos-unstable",
