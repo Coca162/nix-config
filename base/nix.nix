@@ -7,7 +7,7 @@
   # remove nix-channel related tools & configs, we use system-wide pinned paths instead.
   nix.channel.enable = false;
   environment.etc = {
-    "nixos/nixpkgs".source = builtins.storePath pkgs.path;
+    "nixos/nixpkgs".source = sources.nixpkgs;
     "nixos/rust-overlay".source = sources.rust-overlay;
   };
   nix.settings.nix-path = [
