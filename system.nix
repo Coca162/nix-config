@@ -52,7 +52,7 @@ in {
       // {
         hostVars = {
           hostname = "nicetop";
-          timezone = "Europe/London";
+          timezone = "Europe/Sofia";
           stateVersion = "25.11";
         };
         wrappers = mkWrappers {nvidia = true;};
