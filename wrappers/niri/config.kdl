@@ -15,13 +15,7 @@ debug {
 input {
     keyboard {
         xkb {
-            // You can set rules, model, layout, variant and options.
-            // For more information, see xkeyboard-config(7).
-
-            // For example:
-            // layout "us,ru"
-            // options "grp:win_space_toggle,compose:ralt,ctrl:nocaps"
-            // options "numpad:microsoft"
+            layout "us,gb,bg(phonetic),bg(bekl)"
         }
 
         // Enable numlock on startup, omitting this setting disables it.
@@ -607,8 +601,10 @@ binds {
     // a matching layout switch hotkey configured in xkb options above.
     // Having both at once on the same hotkey will break the switching,
     // since it will switch twice upon pressing the hotkey (once by xkb, once by niri).
-    // Mod+Space       { switch-layout "next"; }
-    // Mod+Shift+Space { switch-layout "prev"; }
+    Mod+Shift+1 { switch-layout "0"; }
+    Mod+Shift+2 { switch-layout "1"; }
+    Mod+Shift+3 { switch-layout "2"; }
+    Mod+Shift+4 { switch-layout "3"; }
 
     Print { screenshot; }
     Mod+Print { screenshot-screen; }
