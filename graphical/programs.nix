@@ -49,6 +49,7 @@
       brightnessctl
       gram
       nvtop
+      gramps
     ]
     ++ [
       wrappers.alacritty
