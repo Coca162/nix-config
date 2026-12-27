@@ -26,7 +26,6 @@
       wl-screenrec
       slurp
       hicolor-icon-theme # fallback icons, again
-      vellum
       wrappers.swayidle
       wrappers.satty
     ]
@@ -131,17 +130,6 @@
       Restart = "on-failure";
       RestartSec = 1;
       TimeoutStopSec = 10;
-    };
-  };
-
-  systemd.user.services.vellum = {
-    partOf = ["graphical-session.target"];
-    after = ["graphical-session.target"];
-    requisite = ["graphical-session.target"];
-
-    serviceConfig = {
-      ExecStart = lib.getExe pkgs.vellum;
-      Restart = "on-failure";
     };
   };
 }

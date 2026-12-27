@@ -66,9 +66,7 @@
       lazygit
     ])
     # Every package with a dep on nix
-    # excluding nil (derivation used in vscodium settings)
     ++ [
-      pkgs.nix-du
       pkgs.nixpkgs-reviewFull
       (pkgs.callPackage "${sources.unpins}/npins.nix" {})
       wrappers.direnv
