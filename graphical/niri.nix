@@ -11,7 +11,22 @@
   };
   xdg.portal = {
     config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce "kde";
-    extraPortals = [pkgs.xdg-desktop-portal-gtk pkgs.kdePackages.xdg-desktop-portal-kde];
+    extraPortals = let
+      kde-onlyfilechooser = pkgs.kdePackages.mkKdeDerivation {
+        pname = "xdg-desktop-portal-kde";
+        version = "only-filechooser";
+
+        src = pkgs.fetchFromGitLab {
+          domain = "invent.kde.org";
+          owner = "coca";
+          repo = "xdg-desktop-portal-kde";
+          rev = "33f133de44121f4cbfcbb53c6c045bd92dd9b9d0";
+          hash = "sha256-Vr+P4KAwS2kKume1ulk2LEwuHVk2cJ7YL14lKDz44Dc=";
+        };
+
+        excludeDependencies = ["plasma-workspace"];
+      };
+    in [pkgs.xdg-desktop-portal-gtk kde-onlyfilechooser];
   };
 
   environment.systemPackages = with pkgs;
