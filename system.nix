@@ -1,10 +1,12 @@
 let
   sources = import ./npins;
 
-  lib = import "${sources.nixpkgs}/lib";
+  nixpkgs = /home/coca/.local/state/nixpkgs-next;
+
+  lib = import "${nixpkgs}/lib";
   inherit (lib) getName teams licenses;
 
-  pkgs = import sources.nixpkgs {
+  pkgs = import nixpkgs {
     overlays = [
       (import "${sources.lix}/nix-support/build/overlay.nix" {
         inherit lib;
@@ -31,7 +33,7 @@ let
     config.allowlistedLicenses = [licenses.nvidiaCuda];
   };
 
-  nixosSystem = import "${sources.nixpkgs}/nixos/lib/eval-config.nix";
+  nixosSystem = import "${nixpkgs}/nixos/lib/eval-config.nix";
   recursivelyImport = import ./recursivelyImport.nix {inherit lib;};
 
   mkWrappers = config:
