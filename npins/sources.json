@@ -70,16 +70,22 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "9d0c986f5d7d4f8943df9d307fe709453611759d",
-      "url": "https://github.com/manic-systems/nib/archive/9d0c986f5d7d4f8943df9d307fe709453611759d.tar.gz",
-      "hash": "sha256-eyqIrHWf6j3uacTvG+H4qMEK+w+AE1imJaZffVfuagw="
+      "revision": "7af349f0ee1704357604840715a042448f4969ed",
+      "url": "https://github.com/manic-systems/nib/archive/7af349f0ee1704357604840715a042448f4969ed.tar.gz",
+      "hash": "sha256-0li1Lb7tR4aQkHpajiPWhHPMLckNXpCF9ldkXfsk/Yg="
     },
     "nixpkgs": {
-      "type": "Channel",
-      "name": "nixos-unstable",
-      "artifact": "nixexprs.tar.zst",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1152056.08188e722768/nixexprs.tar.zst",
-      "hash": "sha256-ImXzMF0uU8QIoXfKlrcpfTsa22ICVBPxGHyh2TgRhAQ="
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "NixOS",
+        "repo": "nixpkgs"
+      },
+      "branch": "nixos-unstable",
+      "submodules": false,
+      "revision": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
+      "url": "https://github.com/NixOS/nixpkgs/archive/c4761e97a7a1219b83355ea42658cecc5f6d9b40.tar.gz",
+      "hash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E="
     },
     "rust-overlay": {
       "type": "Git",
@@ -90,9 +96,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "571aca634c15edf0765a67167a4aa999f04324fe",
-      "url": "https://github.com/oxalica/rust-overlay/archive/571aca634c15edf0765a67167a4aa999f04324fe.tar.gz",
-      "hash": "sha256-o/hgIfdzx63lANwiyxBLifR23vVS6jK6mreNfvka6Fo="
+      "revision": "59def1d7dacad833286281f8bfa4c8da6a549088",
+      "url": "https://github.com/oxalica/rust-overlay/archive/59def1d7dacad833286281f8bfa4c8da6a549088.tar.gz",
+      "hash": "sha256-ZrSXWbTothl+/j00NPIgtsMDZQpQ/SBO/QmHQ6HZhFI="
     },
     "unpins": {
       "type": "Git",

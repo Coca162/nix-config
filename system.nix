@@ -1,7 +1,7 @@
 let
   sources = import ./npins;
 
-  nixpkgs = /home/coca/.local/state/nixpkgs-next;
+  inherit (sources) nixpkgs;
 
   lib = import "${nixpkgs}/lib";
   inherit (lib) getName teams licenses;
