@@ -37,13 +37,16 @@
       filezilla
       easyeffects
       alsa-utils
-      (deltachat-desktop.overrideAttrs {
-        patches = [
-          (sources."delta-remove-override-tilde.patch" {inherit pkgs;})
-          (sources."delta-text-override-name.patch" {inherit pkgs;})
-          (sources."delta-persistent-pk-overriding.patch" {inherit pkgs;})
-        ];
-      })
+      (deltachat-desktop.overrideAttrs
+        (prevAttrs: {
+          patches =
+            prevAttrs.patches
+            ++ [
+              (sources."delta-remove-override-tilde.patch" {inherit pkgs;})
+              (sources."delta-text-override-name.patch" {inherit pkgs;})
+              (sources."delta-persistent-pk-overriding.patch" {inherit pkgs;})
+            ];
+        }))
       ss14-launcher
       gamescope
       brightnessctl
