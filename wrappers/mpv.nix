@@ -44,6 +44,7 @@
       ")" = "add volume 10";
       MBTN_RIGHT = "cycle pause";
       "Shift+MBTN_RIGHT" = "script-binding select/context-menu";
+      "Ctrl+c" = "ignore";
     };
   };
 }
