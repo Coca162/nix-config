@@ -1,18 +1,21 @@
-{promise, ...}: {
-  options.settings.default = let
-    # I don't think this is ideal but abstracting it out further feels silly
-    dir = "/home/coca/.config/rescrobbled/";
-  in {
-    player-whitelist = ["elisa"];
+{ promise, ... }: {
+  options.settings.default =
+    let
+      # I don't think this is ideal but abstracting it out further feels silly
+      dir = "/home/coca/.config/rescrobbled/";
+    in {
+      player-whitelist = [ "elisa" ];
 
-    lastfm-key-file = dir + "lastfm-key";
-    lastfm-secret-file = dir + "lastfm-secret";
-    listenbrainz-token-file = dir + "listenbrainz-token";
-  };
+      lastfm-key-file = dir + "lastfm-key";
+      lastfm-secret-file = dir + "lastfm-secret";
+      listenbrainz-token-file = dir + "listenbrainz-token";
+    };
 
-  options.package.default = promise ({inputs}: let
-    inherit (inputs.nixpkgs) pkgs;
-  in
+  options.package.default = promise (
+    { inputs }:
+    let
+      inherit (inputs.nixpkgs) pkgs;
+    in
     pkgs.rescrobbled.overrideAttrs {
       src = pkgs.fetchFromGitHub {
         owner = "Coca162";
@@ -22,5 +25,6 @@
       };
 
       cargoHash = "sha256-7esifoW6J3JF433DZeXB14l8kyKNRdMlcmPKBRYn3hA=";
-    });
+    }
+  );
 }

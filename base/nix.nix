@@ -1,9 +1,5 @@
+{ pkgs, sources, hostVars, ... }:
 {
-  pkgs,
-  sources,
-  hostVars,
-  ...
-}: {
   # remove nix-channel related tools & configs, we use system-wide pinned paths instead.
   nix.channel.enable = false;
   environment.etc = {
@@ -19,17 +15,20 @@
   nix.registry.nixpkgs.flake = sources.nixpkgs;
 
   nix.settings = {
-    experimental-features = ["nix-command" "flakes"];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     use-xdg-base-directories = true;
-    trusted-users = ["@wheel"];
+    trusted-users = [ "@wheel" ];
     keep-going = true;
 
     # Keeps the compiled build outputs, means we don't have to rebuild everything again after gc
     keep-outputs = true;
     keep-derivations = true;
 
-    extra-substituters = ["https://afnix-hydra.s3-bulk-web.afnix.fr?priority=50"];
-    extra-trusted-public-keys = ["afnix:oqt801y+IwJ09XRtNDQYCKb7zuCw9DQXQk8fDWPkwxM"];
+    extra-substituters = [ "https://afnix-hydra.s3-bulk-web.afnix.fr?priority=50" ];
+    extra-trusted-public-keys = [ "afnix:oqt801y+IwJ09XRtNDQYCKb7zuCw9DQXQk8fDWPkwxM" ];
   };
 
   system.stateVersion = hostVars.stateVersion;

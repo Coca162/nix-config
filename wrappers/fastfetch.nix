@@ -1,4 +1,4 @@
-{promise, ...}: {
+{ promise, ... }: {
   options.settings.default = {
     modules = [
       "title"
@@ -32,8 +32,8 @@
     ];
   };
 
-  options.package.default =
-    promise
-    ({inputs}:
-      inputs.nixpkgs.pkgs.fastfetch-unwrapped);
+  options.package.default = promise (
+    { inputs }:
+    inputs.nixpkgs.pkgs.fastfetch-unwrapped
+  );
 }

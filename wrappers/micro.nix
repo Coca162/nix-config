@@ -1,6 +1,6 @@
 _: {
   options = {
-    package.defaultFunc = {inputs}: inputs.nixpkgs.pkgs.micro-with-wl-clipboard;
+    package.defaultFunc = { inputs }: inputs.nixpkgs.pkgs.micro-with-wl-clipboard;
 
     bindings.default = {
       "Alt-s" = "Save";

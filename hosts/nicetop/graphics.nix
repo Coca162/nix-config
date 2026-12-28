@@ -2,8 +2,9 @@
   # config,
   pkgs,
   ...
-}: {
-  services.xserver.videoDrivers = ["nvidia"];
+}:
+{
+  services.xserver.videoDrivers = [ "nvidia" ];
 
   # For when the beta drivers are broken with the later kernel version
   # https://www.nvidia.com/en-us/drivers/unix/
@@ -38,6 +39,8 @@
     };
   };
 
-  hardware.graphics.extraPackages = [pkgs.intel-media-driver];
-  environment.sessionVariables = {LIBVA_DRIVER_NAME = "iHD";};
+  hardware.graphics.extraPackages = [ pkgs.intel-media-driver ];
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "iHD";
+  };
 }

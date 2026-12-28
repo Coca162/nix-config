@@ -1,5 +1,5 @@
 _: {
-  options.flags.default = ["-a"];
+  options.flags.default = [ "-a" ];
 
   mutations = {
     "/fish".abbreviations = rec {

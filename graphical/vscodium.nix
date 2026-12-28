@@ -4,7 +4,8 @@
   sources,
   lib,
   ...
-}: let
+}:
+let
   nib = pkgs.callPackage "${sources.nib}/nix/package.nix" {};
 
   settings = {
@@ -16,7 +17,10 @@
     "git.autofetch" = false;
     "nix.enableLanguageServer" = true;
     # does not yet support semantic tokens, may switch back until it does.
-    "nix.serverPath" = ["${lib.getExe nib}" "lsp"];
+    "nix.serverPath" = [
+      "${lib.getExe nib}"
+      "lsp"
+    ];
     "rust-analyzer.check.command" = "clippy";
     "rust-analyzer.diagnostics.enable" = false;
     "terminal.integrated.fontFamily" = "Monocraft";
@@ -36,17 +40,18 @@
     "workbench.colorTheme" = "Ayu One Dark";
     "editor.semanticTokenColorCustomizations"."[Ayu One Dark]" = {
       enabled = true;
-      rules = let
-        gray = {
-          italic = false;
-          foreground = "#ABB2BF";
+      rules =
+        let
+          gray = {
+            italic = false;
+            foreground = "#ABB2BF";
+          };
+        in {
+          "property:nix" = gray;
+          "parameter:nix" = gray;
+          "variable:nix" = gray;
+          "function:nix".italic = false;
         };
-      in {
-        "property:nix" = gray;
-        "parameter:nix" = gray;
-        "variable:nix" = gray;
-        "function:nix".italic = false;
-      };
     };
   };
 
@@ -116,7 +121,7 @@
   keybindingsPath = "${userDir}/keybindings.json";
   settingsPath = "${userDir}/settings.json";
 in {
-  users.users.${username}.packages = [vscodium-with-extensions];
+  users.users.${username}.packages = [ vscodium-with-extensions ];
 
   systemd.user.tmpfiles.users.${username}.rules = [
     "L+ %h${settingsPath} - - - - ${jsonFormat.generate "vscode-user-settings" settings}"

@@ -1,3 +1,3 @@
 _: {
-  options.flags.default = ["--cmd cd"];
+  options.flags.default = [ "--cmd cd" ];
 }

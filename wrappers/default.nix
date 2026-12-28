@@ -1,21 +1,22 @@
 {
   sources ? import ../npins,
   pkgs ? import sources.nixpkgs {},
-  config ? {},
-}: let
+  config ? {}
+}:
+let
   adios = import sources.lladios;
-  adios-wrappers = import sources.adios-wrappers {inherit adios;};
+  adios-wrappers = import sources.adios-wrappers { inherit adios; };
 
   root.modules = adios.lib.inject [
     adios-wrappers
-    (adios.lib.importModules {directory = ./modules;})
-    (adios.lib.importModules {directory = ./.;})
+    (adios.lib.importModules { directory = ./modules; })
+    (adios.lib.importModules { directory = ./.; })
     {
       nixpkgs.options.pkgs.default = pkgs;
-      config.options = builtins.mapAttrs (_: value: {default = value;}) config;
+      config.options = builtins.mapAttrs (_: value: { default = value; }) config;
     }
   ];
 
   tree = adios.eval root;
 in
-  builtins.mapAttrs (_: module: module.result) tree.modules
+builtins.mapAttrs (_: module: module.result) tree.modules

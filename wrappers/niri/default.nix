@@ -1,9 +1,11 @@
-{promise, ...}: {
-  options.configFiles.default = [(builtins.toString ./config.kdl)];
+{ promise, ... }: {
+  options.configFiles.default = [ (builtins.toString ./config.kdl) ];
 
-  options.package.default = promise ({inputs}: let
-    inherit (inputs.nixpkgs) pkgs;
-  in
+  options.package.default = promise (
+    { inputs }:
+    let
+      inherit (inputs.nixpkgs) pkgs;
+    in
     pkgs.niri.overrideAttrs {
       src = pkgs.fetchFromGitHub {
         owner = "niri-wm";
@@ -13,5 +15,6 @@
       };
 
       cargoHash = "sha256-Bnrp3LZgSRbouMzFXHMsuRGPwvlcsXouPcItq+BAuzM=";
-    });
+    }
+  );
 }

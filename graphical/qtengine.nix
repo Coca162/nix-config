@@ -1,4 +1,5 @@
-{pkgs, ...}: let
+{ pkgs, ... }:
+let
   settings = {
     theme = {
       colorScheme = "${pkgs.kdePackages.breeze}/share/color-schemes/BreezeDark.colors";

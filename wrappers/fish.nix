@@ -46,8 +46,17 @@ _: {
         end
       '';
     };
-    abbreviations.mutators = ["/fish" "/eza" "/hyfetch" "/git"];
-    interactiveShellInit.mutators = ["/fish" "/direnv" "/zoxide"];
+    abbreviations.mutators = [
+      "/fish"
+      "/eza"
+      "/hyfetch"
+      "/git"
+    ];
+    interactiveShellInit.mutators = [
+      "/fish"
+      "/direnv"
+      "/zoxide"
+    ];
   };
 
   mutations = {
@@ -65,7 +74,7 @@ _: {
       nano = "nano -c";
       grep = "rg";
       loc = "tokei";
-      qdl = ''              
+      qdl = ''
         yt-dlp --cookies-from-browser firefox \
         -o "$XDG_RUNTIME_DIR/quick-yt-dlp/%(title)s.%(ext)s" \
         --exec "echo file://%(filepath)q | wl-copy -t text/uri-list" \

@@ -1,8 +1,5 @@
+{ baseVars, hostVars, ... }:
 {
-  baseVars,
-  hostVars,
-  ...
-}: {
   networking.hostName = hostVars.hostname;
 
   networking.extraHosts = ''
@@ -11,6 +8,9 @@
 
   networking.networkmanager.enable = true;
 
-  users.users.${baseVars.username}.extraGroups = ["networkmanager" "pcap"];
+  users.users.${baseVars.username}.extraGroups = [
+    "networkmanager"
+    "pcap"
+  ];
   programs.tcpdump.enable = true;
 }

@@ -16,7 +16,8 @@ let
       } (p: p.clangStdenv))
     ];
 
-    config.allowUnfreePredicate = pkg:
+    config.allowUnfreePredicate =
+      pkg:
       builtins.elem (getName pkg) [
         "nvidia-x11"
         "osu-lazer-bin"
@@ -29,14 +30,15 @@ let
         "steam"
         "steam-unwrapped"
       ]
-      || ((pkg.meta ? teams) && pkg.meta.teams == [teams.cuda]);
-    config.allowlistedLicenses = [licenses.nvidiaCuda];
+      || ((pkg.meta ? teams) && pkg.meta.teams == [ teams.cuda ]);
+    config.allowlistedLicenses = [ licenses.nvidiaCuda ];
   };
 
   nixosSystem = import "${nixpkgs}/nixos/lib/eval-config.nix";
-  recursivelyImport = import ./recursivelyImport.nix {inherit lib;};
+  recursivelyImport = import ./recursivelyImport.nix { inherit lib; };
 
-  mkWrappers = config:
+  mkWrappers =
+    config:
     import ./wrappers {
       inherit pkgs config sources;
     };
@@ -49,16 +51,14 @@ in {
   nicetop = nixosSystem {
     inherit pkgs;
 
-    specialArgs =
-      specialArgs
-      // {
-        hostVars = {
-          hostname = "nicetop";
-          timezone = "Europe/Sofia";
-          stateVersion = "25.11";
-        };
-        wrappers = mkWrappers {nvidia = true;};
+    specialArgs = specialArgs // {
+      hostVars = {
+        hostname = "nicetop";
+        timezone = "Europe/Sofia";
+        stateVersion = "25.11";
       };
+      wrappers = mkWrappers { nvidia = true; };
+    };
 
     modules = recursivelyImport [
       ./base

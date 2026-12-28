@@ -1,4 +1,4 @@
-{baseVars, ...}: {
+{ baseVars, ... }: {
   services.greetd = {
     enable = true;
     restart = false;

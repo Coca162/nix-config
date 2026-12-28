@@ -4,29 +4,41 @@
 { config, lib, modulesPath, ... }:
 
 {
-  imports =
-    [ (modulesPath + "/installer/scan/not-detected.nix")
-    ];
+  imports = [
+    (modulesPath + "/installer/scan/not-detected.nix")
+  ];
 
-  boot.initrd.availableKernelModules = [ "xhci_pci" "vmd" "nvme" "usbhid" "uas" "sd_mod" "sdhci_pci" ];
-  boot.initrd.kernelModules = [ ];
+  boot.initrd.availableKernelModules = [
+    "xhci_pci"
+    "vmd"
+    "nvme"
+    "usbhid"
+    "uas"
+    "sd_mod"
+    "sdhci_pci"
+  ];
+  boot.initrd.kernelModules = [];
   boot.kernelModules = [ "kvm-intel" ];
-  boot.extraModulePackages = [ ];
+  boot.extraModulePackages = [];
 
-  fileSystems."/" =
-    { device = "/dev/mapper/luks-dbf06856-fcaa-40b3-afc0-81e97230354b";
-      fsType = "ext4";
-    };
+  fileSystems."/" = {
+    device = "/dev/mapper/luks-dbf06856-fcaa-40b3-afc0-81e97230354b";
+    fsType = "ext4";
+  };
 
-  boot.initrd.luks.devices."luks-dbf06856-fcaa-40b3-afc0-81e97230354b".device = "/dev/disk/by-uuid/dbf06856-fcaa-40b3-afc0-81e97230354b";
+  boot.initrd.luks.devices."luks-dbf06856-fcaa-40b3-afc0-81e97230354b".device =
+    "/dev/disk/by-uuid/dbf06856-fcaa-40b3-afc0-81e97230354b";
 
-  fileSystems."/boot" =
-    { device = "/dev/disk/by-uuid/6668-6E92";
-      fsType = "vfat";
-      options = [ "fmask=0077" "dmask=0077" ];
-    };
+  fileSystems."/boot" = {
+    device = "/dev/disk/by-uuid/6668-6E92";
+    fsType = "vfat";
+    options = [
+      "fmask=0077"
+      "dmask=0077"
+    ];
+  };
 
-  swapDevices = [ ];
+  swapDevices = [];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;

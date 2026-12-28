@@ -1,9 +1,5 @@
+{ lib, pkgs, wrappers, ... }:
 {
-  lib,
-  pkgs,
-  wrappers,
-  ...
-}: {
   programs.niri = {
     enable = true;
     package = wrappers.niri;
@@ -11,22 +7,26 @@
   };
   xdg.portal = {
     config.niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce "kde";
-    extraPortals = let
-      kde-onlyfilechooser = pkgs.kdePackages.mkKdeDerivation {
-        pname = "xdg-desktop-portal-kde";
-        version = "only-filechooser";
+    extraPortals =
+      let
+        kde-onlyfilechooser = pkgs.kdePackages.mkKdeDerivation {
+          pname = "xdg-desktop-portal-kde";
+          version = "only-filechooser";
 
-        src = pkgs.fetchFromGitLab {
-          domain = "invent.kde.org";
-          owner = "coca";
-          repo = "xdg-desktop-portal-kde";
-          rev = "33f133de44121f4cbfcbb53c6c045bd92dd9b9d0";
-          hash = "sha256-Vr+P4KAwS2kKume1ulk2LEwuHVk2cJ7YL14lKDz44Dc=";
+          src = pkgs.fetchFromGitLab {
+            domain = "invent.kde.org";
+            owner = "coca";
+            repo = "xdg-desktop-portal-kde";
+            rev = "33f133de44121f4cbfcbb53c6c045bd92dd9b9d0";
+            hash = "sha256-Vr+P4KAwS2kKume1ulk2LEwuHVk2cJ7YL14lKDz44Dc=";
+          };
+
+          excludeDependencies = [ "plasma-workspace" ];
         };
-
-        excludeDependencies = ["plasma-workspace"];
-      };
-    in [pkgs.xdg-desktop-portal-gtk kde-onlyfilechooser];
+      in [
+        pkgs.xdg-desktop-portal-gtk
+        kde-onlyfilechooser
+      ];
   };
 
   environment.systemPackages =
@@ -70,9 +70,9 @@
   environment.etc."/xdg/menus/applications.menu".source = ./applications.xml;
 
   systemd.user.services.swayidle = {
-    partOf = ["graphical-session.target"];
-    after = ["graphical-session.target"];
-    requisite = ["graphical-session.target"];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    requisite = [ "graphical-session.target" ];
 
     serviceConfig.ExecStart = lib.getExe wrappers.swayidle;
     path = [
@@ -83,21 +83,24 @@
   };
 
   systemd.user.services.awww = {
-    partOf = ["graphical-session.target"];
+    partOf = [ "graphical-session.target" ];
     after = [
       "graphical-session.target"
       "niri.service"
     ];
-    requisite = ["graphical-session.target"];
-    wants = ["update-wallpaper.timer" "update-wallpaper.service"];
+    requisite = [ "graphical-session.target" ];
+    wants = [
+      "update-wallpaper.timer"
+      "update-wallpaper.service"
+    ];
 
     # Failswhen exiting due to https://github.com/niri-wm/niri/issues/2435
     serviceConfig.ExecStart = "-" + lib.getExe' pkgs.awww "awww-daemon";
   };
 
   systemd.user.timers."update-wallpaper" = {
-    bindsTo = ["awww.service"];
-    after = ["awww.service"];
+    bindsTo = [ "awww.service" ];
+    after = [ "awww.service" ];
     timerConfig = {
       OnUnitActiveSec = "30min";
       Unit = "update-wallpaper.service";
@@ -105,8 +108,8 @@
   };
 
   systemd.user.services."update-wallpaper" = {
-    requires = ["awww.service"];
-    after = ["awww.service"];
+    requires = [ "awww.service" ];
+    after = [ "awww.service" ];
     serviceConfig = {
       Type = "oneshot";
       ExecStart = pkgs.writers.writeFish "update-wallpaper" {
@@ -114,7 +117,7 @@
           "--prefix"
           "PATH"
           ":"
-          "${lib.makeBinPath [pkgs.awww]}"
+          "${lib.makeBinPath [ pkgs.awww ]}"
         ];
       } (builtins.readFile ./wallpaper.fish);
       # awww starts up slower when exiting from niri due to https://github.com/niri-wm/niri/issues/2435
@@ -129,15 +132,15 @@
     menus.enable = true;
     mime.enable = true;
     icons.enable = true;
-    icons.fallbackCursorThemes = ["breeze_cursors"];
+    icons.fallbackCursorThemes = [ "breeze_cursors" ];
   };
 
   systemd.user.services.niri-flake-polkit = {
     description = "PolicyKit Authentication Agent setup for niri";
 
-    partOf = ["graphical-session.target"];
-    after = ["graphical-session.target"];
-    requisite = ["graphical-session.target"];
+    partOf = [ "graphical-session.target" ];
+    after = [ "graphical-session.target" ];
+    requisite = [ "graphical-session.target" ];
 
     serviceConfig = {
       Type = "simple";

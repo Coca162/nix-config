@@ -1,6 +1,6 @@
-{promise, ...}: {
+{ promise, ... }: {
   inputs = {
-    config.from = {parent}: parent.config;
+    config.from = { parent }: parent.config;
   };
 
   options.settings.default = {
@@ -13,19 +13,22 @@
     swap_disk = false;
   };
 
-  options.package.default = promise ({inputs}: let
-    inherit (inputs.nixpkgs) pkgs;
-  in
+  options.package.default = promise (
+    { inputs }:
+    let
+      inherit (inputs.nixpkgs) pkgs;
+    in
     (pkgs.btop.override {
       cudaSupport = inputs.config.nvidia;
-    })
-    .overrideAttrs {
-      patches = [
-        # from https://github.com/NotAShelf/nyxexprs, EUPLv1.2
-        ./normalize_processes.patch
-        # https://github.com/aristocratos/btop/pull/1739
-        ./zswap.patch
-      ];
-      # cmakeBuildType = "Debug";
-    });
+    }).overrideAttrs
+      {
+        patches = [
+          # from https://github.com/NotAShelf/nyxexprs, EUPLv1.2
+          ./normalize_processes.patch
+          # https://github.com/aristocratos/btop/pull/1739
+          ./zswap.patch
+        ];
+        # cmakeBuildType = "Debug";
+      }
+  );
 }

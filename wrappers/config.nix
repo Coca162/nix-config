@@ -1,4 +1,4 @@
-{types, ...}: {
+{ types, ... }: {
   options = {
     nvidia = {
       type = types.bool;
