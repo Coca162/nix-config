@@ -63,8 +63,8 @@
     }
   ];
 
-  extensions = with pkgs.vscode-extensions;
-    [
+  extensions =
+    (with pkgs.vscode-extensions; [
       mkhl.direnv
       tamasfe.even-better-toml
       ecmel.vscode-html-css
@@ -76,7 +76,7 @@
       justusadam.language-haskell
       bmalehorn.vscode-fish
       timonwong.shellcheck
-    ]
+    ])
     ++ pkgs.vscode-utils.extensionsFromVscodeMarketplace [
       {
         name = "kdl-v1";

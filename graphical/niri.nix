@@ -29,8 +29,8 @@
     in [pkgs.xdg-desktop-portal-gtk kde-onlyfilechooser];
   };
 
-  environment.systemPackages = with pkgs;
-    [
+  environment.systemPackages =
+    (with pkgs; [
       eww
       awww
       fuzzel
@@ -43,7 +43,7 @@
       hicolor-icon-theme # fallback icons, again
       wrappers.swayidle
       wrappers.satty
-    ]
+    ])
     ++ (with pkgs.kdePackages; [
       gwenview
       okular
@@ -53,7 +53,7 @@
       ocean-sound-theme
       plasma-integration
       kservice
-      (kdePackages.callPackage ./_elisa.nix {})
+      (pkgs.kdePackages.callPackage ./_elisa.nix {})
     ]);
 
   hardware.i2c.enable = true;
