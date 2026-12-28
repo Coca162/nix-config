@@ -147,4 +147,7 @@
       TimeoutStopSec = 10;
     };
   };
+
+  services.vellum.enable = true;
+  services.vellum.graphicsDriver = "nvidia";
 }
