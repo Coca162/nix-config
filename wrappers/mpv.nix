@@ -21,7 +21,7 @@
       ytdl-raw-options = "cookies-from-browser=firefox";
       ytdl-format = "bestvideo[height<=?1080]+bestaudio/best";
 
-      drag-and-drop = "insert-next";
+      drag-and-drop = "append";
     };
 
     keybinds.default = {
