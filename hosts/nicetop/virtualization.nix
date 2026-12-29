@@ -7,7 +7,5 @@
   };
   # virtualisation.spiceUSBRedirection.enable = true;
 
-  environment.systemPackages = [ pkgs.quickemu ];
-
   systemd.services.libvirtd.wantedBy = lib.mkForce [];
 }
