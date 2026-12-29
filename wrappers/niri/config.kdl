@@ -356,6 +356,36 @@ window-rule {
     // block-out-from "screencast"
 }
 
+window-rule {
+    match app-id="mpv" is-focused=true
+
+    focus-ring {
+        off
+    }
+    border {
+        off
+    }
+    shadow {
+        on
+
+        softness 0
+
+        // Spread expands the shadow.
+        spread 30
+
+        // Offset moves the shadow relative to the window.
+        offset x=0 y=0
+
+        // You can also change the shadow color and opacity.
+        color "#0007"
+    }
+
+    geometry-corner-radius 0
+
+    min-height 1060
+    min-width 1900
+}
+
 // Example: enable rounded corners for all windows.
 // (This example rule is commented out with a "/-" in front.)
 /-window-rule {
