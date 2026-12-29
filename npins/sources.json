@@ -75,17 +75,11 @@
       "hash": "sha256-0li1Lb7tR4aQkHpajiPWhHPMLckNXpCF9ldkXfsk/Yg="
     },
     "nixpkgs": {
-      "type": "Git",
-      "repository": {
-        "type": "GitHub",
-        "owner": "NixOS",
-        "repo": "nixpkgs"
-      },
-      "branch": "nixos-unstable",
-      "submodules": false,
-      "revision": "c4761e97a7a1219b83355ea42658cecc5f6d9b40",
-      "url": "https://github.com/NixOS/nixpkgs/archive/c4761e97a7a1219b83355ea42658cecc5f6d9b40.tar.gz",
-      "hash": "sha256-5MIUMnEVzI7fB5zVYtp7fVQCyDzDlwexov826oEZs/E="
+      "type": "Channel",
+      "name": "nixos-unstable",
+      "artifact": "nixexprs.tar.zst",
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1153835.c4761e97a7a1/nixexprs.tar.zst",
+      "hash": "sha256-R8a1KR9nCLLKNBob20JM3KihzL5r6rT0UgBOqxfIKhw="
     },
     "rust-overlay": {
       "type": "Git",
@@ -96,9 +90,9 @@
       },
       "branch": "master",
       "submodules": false,
-      "revision": "59def1d7dacad833286281f8bfa4c8da6a549088",
-      "url": "https://github.com/oxalica/rust-overlay/archive/59def1d7dacad833286281f8bfa4c8da6a549088.tar.gz",
-      "hash": "sha256-ZrSXWbTothl+/j00NPIgtsMDZQpQ/SBO/QmHQ6HZhFI="
+      "revision": "1f26bb4b0f4cecf7c26719a27b80a581808b037b",
+      "url": "https://github.com/oxalica/rust-overlay/archive/1f26bb4b0f4cecf7c26719a27b80a581808b037b.tar.gz",
+      "hash": "sha256-s2Rb9doqtgLWQ9nxrZ62fyJp6yvMp1mOjMp8+hIFBgU="
     },
     "unpins": {
       "type": "Git",
